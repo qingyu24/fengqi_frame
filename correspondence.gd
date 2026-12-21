@@ -1699,6 +1699,21 @@ func check_controls():
 	var base=game.stick.center
 	var hand=game.journal.HAND
 	var start=game.hero.position
+	# A walk past the east bank must not orbit, zoom or drift after stopping.
+	game.update_camera(2.)
+	var initial=game.cam.transform
+	for i in range(1,121):
+		var point=Vector3(i*.1,start.y,1.8)
+		var step=point-game.hero.position
+		game.hero.position=point
+		game.update_camera(1./40.,step)
+		assert(game.cam.basis.is_equal_approx(initial.basis))
+		assert((game.cam.position-point).distance_to(initial.origin-start)<.001)
+	var stop=game.cam.position
+	game.update_camera(.25)
+	assert(game.cam.position.distance_to(stop)<.001)
+	game.hero.position=start
+	game.update_camera(2.)
 	send_finger(3,base,"down")
 	send_finger(3,base+Vector2(4,4),"drag")
 	assert(game.uses_stick() and game.stick.axis==Vector2.ZERO)

@@ -2,7 +2,7 @@ config_version=5
 [application]
 config/name="风栖农场"
 config/icon="res://farm.svg"
-config/version="1.114.0-dev"
+config/version="1.115.0-dev"
 config/quit_on_go_back=false
 run/main_scene="res://farm.tscn"
 [display]

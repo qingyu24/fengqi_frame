@@ -8,8 +8,6 @@ const CREAM=Color("fff2cf")
 const FIRST=60
 const Duty=preload("res://duty_board.gd")
 var rows=[]
-var lift=0.
-var swing=0.
 
 const TOGGLE=65
 const NEXT=66
@@ -140,31 +138,6 @@ func reset():
 
 func enabled(b):
 	return not b.game.locked and not b.game.photo and not b.on_way() and not b.guiding() and not b.game.tour and b.game.task==null and not b.ducks.focused() and not b.ducks.immersed()
-
-func angle(b,dt):
-	# Ease sideways once stopped, only when a nearby person
-	# would cover the farmer along the line of sight.
-	var g=b.game
-	var amount=0.
-	var side=0.
-	if enabled(b) and not g.overview and not g.mouse_farming and b.active!="A" and g.touches.is_empty():
-		var right=Vector2(cos(g.angle),-sin(g.angle))
-		var here=b.xz(g.hero.position)
-		for n in b.residents.near:
-			if n.id==b.residents.housed or not n.actor.visible:continue
-			var d=n.at-here
-			var reach=1.-smoothstep(1.35,2.05,d.length())
-			var projection=right.dot(d)
-			var weight=reach*(1.-smoothstep(.24,1.05,absf(projection)))
-			if weight>amount:
-				amount=weight
-				var depth=d.dot(Vector2(-right.y,right.x))
-				if absf(projection)<.28 and absf(swing)>.05:side=signf(swing)
-				else:side=1. if projection*depth<=0. else -1.
-	elif not g.touches.is_empty():return lift
-	swing=lerpf(swing,side*amount,1.-exp(-dt*4.5))
-	lift=lerpf(lift,amount,1.-exp(-dt*5.))
-	return lift
 
 func valid(b,p):
 	if not enabled(b) or p.is_empty():return false

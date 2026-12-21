@@ -34,6 +34,6 @@ python3 tools/check.py --all
 
 ## 发布基线
 
-[Android 1.114.0-dev](https://mdpic.bj.bcebos.com/WindFarm-1.114.0-dev.apk) 使用包名 `studio.windfarm.meadow`，版本码 124，最低 API 24，ARM64。文件大小 57,872,758 字节。SHA-256 为 `f7e78cafb1712cfa6bfdf32e699a47b8ded2aa4987a3e3b9a632a5516c221a12`。
+[Android 1.115.0-dev](https://mdpic.bj.bcebos.com/WindFarm-1.115.0-dev.apk) 使用包名 `studio.windfarm.meadow`，版本码 125，最低 API 24，ARM64。文件大小 57,868,662 字节。SHA-256 为 `57a5e5ee2a0e5e32128e04b65008586b5addaf5b53568f05c2ebbada8619f0e5`。
 
-本次已比对旧版签名证书，检查 APK v2/v3、对齐、压缩包完整性和默认相框，并验证公网及局域网回下载。尚未证明移动端覆盖升级成功。仓库不提供发布签名。iOS 接入见 [相册桥接](../iOS相册桥接/README.md)。下一次发布先查现有版本码和签名，保留上版安装包。上传后重新下载，检查哈希、签名和二维码识别结果，再更新发布说明。
+本次已比对旧版签名证书，检查 APK v2/v3、对齐、压缩包完整性和默认相框，并验证公网回下载和二维码。Android 真机覆盖升级尚未验证。仓库不提供发布签名。iOS 接入见 [相册桥接](../iOS相册桥接/README.md)。下一次发布先查现有版本码和签名。上传后重新下载，检查哈希、签名和二维码识别结果，再更新发布说明。

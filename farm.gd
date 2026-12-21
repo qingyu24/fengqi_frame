@@ -568,6 +568,7 @@ func _begin(p):
 		add_child(book)
 		book.apply_options()
 		bay=preload("res://bay.gd").new(self)
+		update_camera(2.)
 		bay.rain.setup(self)
 		channels=load("res://drip_world.gd").new()
 		add_child(channels)
@@ -1088,39 +1089,7 @@ func walk_to(v,from_queue=false):
 		dst.z-=.556
 	dst.y=.021 if dst.z<-.5 or dst.z>4.5 or abs(dst.x)>3.5 else .121
 
-# Look over foreground crowns when approaching a bank. Keep the same
-# horizontal bearing so a held stick still points in the direction of travel.
-var last_eye=Vector4.INF
-var last_friend=Vector2.INF
-var bank_pitch=0.
 var crown_focus=0.
-func shore_pitch(pitch,yaw):
-	var eye=Vector4(hero.position.x,hero.position.z,pitch,yaw)
-	var guest=Vector2.INF
-	if bay.outing.partner>=0:guest=bay.residents.all[bay.outing.partner].at
-	if eye==last_eye and guest==last_friend:return bank_pitch
-	last_friend=guest
-	last_eye=eye
-	var at=Vector2(hero.position.x,hero.position.z)
-	var axis=Vector2(sin(yaw),cos(yaw))
-	var result=pitch
-	var centres=[at]
-	if guest.is_finite() and guest.distance_to(at)<2.85:centres.append(guest)
-	for spot in centres:
-		for trees in [tree_centres,bay.COUNTRY._trees,bay.village_canopies]:
-			for tree in trees:
-				var d=Vector2(tree.x,tree.y)-spot
-				if d.length_squared()>105.:continue
-				var front=d.dot(axis)
-				if front<=.15:continue
-				var k=tree.z
-				var cross=1.-smoothstep(1.*k,2.27*k,absf(d.cross(axis)))
-				if cross<.01:continue
-				var roof=atan2(4.46*k-.19,maxf(.5,front-.91*k))
-				var desired=clampf(roof,pitch,1.04)
-				result=maxf(result,lerpf(pitch,desired,cross*smoothstep(.15,1.4,front)))
-	bank_pitch=result
-	return result
 
 var lane_active=false
 func lane_off():
@@ -1153,7 +1122,7 @@ func lane_view():
 	RenderingServer.global_shader_parameter_set("lane_eye",Vector4(eye.x,eye.y,eye.z,1.))
 	lane_active=true
 
-func update_camera(dt):
+func update_camera(dt,travel=Vector3.ZERO):
 	# Keep projected plot boundaries still while the finger is down.
 	if furrow.owner!=furrow.IDLE:return
 	var target=hero.position+Vector3(0,.443,.426+smoothstep(12.,18.,zoom)*.617)
@@ -1166,24 +1135,17 @@ func update_camera(dt):
 	var dist=zoom
 	var yaw=angle
 	var pitch=.4+.219*clampf((zoom-8.5)/11.,0.,1.)
-	# The distance from the beds is continuous even at a district boundary.
-	# Keep authored views independent of the walking camera.
+	# Do not orbit or zoom around trees, passers-by or district boundaries.
+	# Foreground masking keeps the walker visible without changing the view.
+	if bed_camera and (not bay or bay.active!="A" or bay.guiding() or not bay.route.is_empty() or nearby()==null and not tour):bed_camera=false
 	var stroll=bay!=null and not (overview or photo or mouse_farming or bed_camera) and bay.ducks.lens<=0. and bank_out.is_empty()
-	var q=hero.position
-	var spread=maxf(absf(q.x)-3.5,absf(q.z-1.78)-2.)
-	var away=smoothstep(-.25,4.9,spread) if stroll else (1. if bay and bay.active!="A" else 0.)
-	target.z-=.63*away
-	dist*=1.+.095*away
-	pitch+=.074*away
-	if bay and not overview and not photo and not mouse_farming:
-		var east=smoothstep(1.8,4.55,q.x)*(1.-smoothstep(5.,9.4,q.x))*(1.-smoothstep(3.6,7.,absf(q.z-1.78)))
-		var near=maxf(smoothstep(.35,2.1,spread),east)
-		if near>0.:pitch=lerpf(pitch,shore_pitch(pitch,yaw),near)
-		pitch=lerpf(pitch,maxf(.98,pitch),east)
-	if bay and not overview and not photo:
-		var face_lift=bay.choice.angle(bay,dt)
-		pitch=lerpf(pitch,maxf(pitch,.88),face_lift)
-		yaw+=.62*bay.choice.swing
+	if stroll or not bank_out.is_empty() or (mouse_farming and not photo):
+		if not mouse_farming:target=hero.position+Vector3(0,.443,.55)
+		pitch=lerpf(.60,.81,smoothstep(8.5,17.65,zoom))
+	elif bay and bay.active!="A":
+		target.z-=.63
+		dist*=1.095
+		pitch+=.074
 	if overview:
 		target=Vector3(0,.26,.52) if not bay or bay.active=="A" else hero.position+Vector3(0,.4,.26)
 		dist=24.4
@@ -1202,11 +1164,6 @@ func update_camera(dt):
 		target=target.lerp(duck.position+Vector3.UP*.65,(.2+.12*stretch)*(1.-smoothstep(2.93,4.1,duck.position.distance_to(hero.position))))
 		pitch=maxf(pitch,.83)
 		dist+=.52*stretch
-	if not bed_camera and not mouse_farming and not overview and not photo and bay and zoom>14.:
-		var reach=(1.-smoothstep(-.85,1.92,spread))*smoothstep(14.,15.,zoom)
-		target=target.lerp(Vector3(0.,.34,1.91),reach*.38)
-		pitch=lerpf(pitch,.81,reach)
-	if bed_camera and (not bay or bay.active!="A" or bay.guiding() or not bay.route.is_empty() or nearby()==null and not tour):bed_camera=false
 	if bed_camera and not overview and not photo:
 		# Keep all 35 beds on screen, even while working at the near edge.
 		target=Vector3(0.,.34,1.91)
@@ -1217,12 +1174,6 @@ func update_camera(dt):
 		pitch=lerpf(pitch,1.04,lift)
 		target=target.lerp(focus.base+Vector3.UP*.18,lift)
 		dist=lerpf(dist,clampf(dist,10.,14.5),lift)
-	if stroll and bay.active=="F" and not focus.held():
-		var shore=hero.position.z-24.
-		var view=smoothstep(1.6,4.1,shore)*(1.-smoothstep(3.3,6.8,absf(hero.position.x-20.53)))*smoothstep(17.58,17.98,clock)*(1.-smoothstep(19.02,19.38,clock))
-		target.z+=view*2.19
-		pitch=lerpf(pitch,.84,view)
-		dist=lerpf(dist,maxf(11.4,dist),view)
 	var weight=1.-exp(-dt*8)
 	if not bank_out.is_empty():
 		bank_out.time+=dt
@@ -1233,14 +1184,16 @@ func update_camera(dt):
 		pitch=lerpf(bank_out.pitch,pitch,k)+sin(PI*k)*.141
 		weight=1.
 		if k>=1.:bank_out.clear()
-	# Follow horizontal travel promptly without speeding up orbit and zoom.
-	var follow=1.-exp(-dt*15.) if stroll else weight
-	var pivot=camera_target.lerp(target,follow)
-	var correction=pivot-camera_target.lerp(target,weight)
-	camera_target=pivot
+	# Apply real ground displacement once, without a trailing pan after stopping.
+	# Smooth only height changes and transitions to/from authored views.
+	if stroll and not focus.held() and not (bay.ducks.state=="lead" and bay.ducks.focused()):
+		var step=Vector3(travel.x,0.,travel.z)
+		camera_target+=step
+		cam.position+=step
+	camera_target=camera_target.lerp(target,weight)
 	elevation=lerpf(elevation,pitch,weight)
 	var off=Vector3(sin(yaw)*cos(elevation),sin(elevation),cos(yaw)*cos(elevation))
-	cam.position=cam.position.lerp(target+off*dist,weight)+correction
+	cam.position=cam.position.lerp(target+off*dist,weight)
 	cam.look_at(camera_target)
 	focus.reveal(self)
 	# Trees and some tall shop fronts can still cover a moving hat at the
@@ -1256,11 +1209,7 @@ func update_camera(dt):
 var parcel_bag=preload("res://skillet_bag.gd").new()
 
 func move_angle():
-	var facing=.217 if overview else angle
-	if bay and absf(bay.choice.swing)>.01 and not overview:
-		var axis=cam.global_basis.x
-		facing=atan2(-axis.z,axis.x)
-	return facing
+	return .217 if overview else angle
 
 func _process(dt):
 	if raft_view.active:
@@ -1359,7 +1308,7 @@ func _process(dt):
 		bay.sync(dt)
 		bay.rain.tick(self,dt)
 		if bay.ducks.lens>0. and not running and busy==0.:listen_by_brook(bay.ducks.lens)
-	update_camera(dt)
+	update_camera(dt,ground_move if running else Vector3.ZERO)
 
 func stock(id)->int:
 	if id=="seed":return seeds
