@@ -20,3 +20,7 @@ macOS、Windows 和 Web 预设见 `export_presets.cfg`。iOS 需要通过 Godot 
 ## 存档与资源
 
 存档和自选相片位于设备本地。默认相框为风景插画 `family.png`。字体授权见 [OFL.txt](OFL.txt)。仓库不含发行包、个人存档、签名身份或运行缓存。
+
+## 局域网安装 Android 版
+
+在配有 Xcode 命令行工具和 Python 3 的 Mac 上，运行 `./tools/install-lan.command` 构建二维码工具。将导出的安装包放到 `发行包/WindFarm.apk`，在可信网络中打开 `发行包/开启安卓下载.command`，用同一局域网的手机扫码。切换 Wi-Fi 后重新运行，下载完成后运行 `发行包/停止安卓下载.command`。仅提供 APK 下载，不提供仓库目录浏览。
