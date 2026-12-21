@@ -2,6 +2,10 @@
 
 Godot 4.8 的 3D 农场游戏。当前源码对应 Android 1.114.0-dev，版本码 124。
 
+## 继续开发
+
+先看 [Agent 协作入口](AGENTS.md) 和 [当前开发交接](docs/HANDOFF.md)。[迭代计划](docs/ROADMAP.md) 列出下一步建议和验收条件，[验证说明](docs/QA.md) 给出测试命令。[历史资料索引](docs/history/README.md) 收录设计书、历版记录和 26 篇试玩复盘，含剧透。
+
 ## 启动
 
 用 Godot 4.8 打开 `project.godot`，等资源导入后按 F5。主场景为 `farm.tscn`。macOS 上也可在安装 Godot 后运行 `./启动农场.command`。操作、剧情和玩法见 [玩法说明](玩法说明.txt)。

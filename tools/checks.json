@@ -1,0 +1,139 @@
+{
+  "fieldtest": [
+    "WARDROBE_MARKET_OK",
+    "FIELD_WORK_OK"
+  ],
+  "fishtest": [
+    "FISHING_PATH_OK",
+    "FISHING_PATH_OK",
+    "FISHING_PATH_OK",
+    "FISHING_PATH_OK",
+    "ANGLING_OK"
+  ],
+  "hometest": [
+    "TV_RETURN_OK",
+    "TV_RETURN_OK",
+    "HOMES_OK",
+    "WILD_OK"
+  ],
+  "sticktest": [
+    "STICK_FARM_OK",
+    "STICK_TRAVEL_OK",
+    "STICK_CAVE_OK"
+  ],
+  "storytest": [
+    "BAY_TEST_OK",
+    "TOWN_OK"
+  ],
+  "baytest": [
+    "CROSSING_OK",
+    "BAY_WALK_OK"
+  ],
+  "civic27": [
+    "REGISTER_OK",
+    "SIGNALS_OK",
+    "FLAGSHIP_OK",
+    "GRAFT_OK"
+  ],
+  "coast18": [
+    "ALL_SHORE_SCENES_OK",
+    "ALL_PIERS_OK",
+    "REOPEN_OK",
+    "LEGACY_ANGLING_KEYS_OK"
+  ],
+  "commons28": [
+    "COMMONS28_OK"
+  ],
+  "embers23": [
+    "FURNACE_OK",
+    "WORKSHOP_OK"
+  ],
+  "flow25": [
+    "PLATE_OK",
+    "GROTTO_OK",
+    "WATER_OK",
+    "MEADOW_OK"
+  ],
+  "low24": [
+    "SALT_OK",
+    "PASSAGE_OK",
+    "RETURN_OK",
+    "ORCHARD_OK"
+  ],
+  "lunch34": [
+    "LUNCH_SPLIT_OK",
+    "LUNCH_ROAD_OK",
+    "LUNCH_STOCK_OK",
+    "LUNCH_INPUT_OK",
+    "LUNCH_DAYS_OK"
+  ],
+  "outing29": [
+    "OUTING_DESK_OK",
+    "OUTING_OK"
+  ],
+  "rain35": [
+    "RAIN_WALK_OK",
+    "RAIN_PHRASE_OK",
+    "RAIN_MIX_OK",
+    "RAIN_REPLY_OK",
+    "RAIN_CHIME_OK"
+  ],
+  "row42": [
+    "FURROW_SOIL_OK",
+    "FURROW_PICK_OK",
+    "FURROW_PAUSE_OK",
+    "FURROW_GUARD_OK",
+    "FIRST_BASKET_OK"
+  ],
+  "shore18": [
+    "ATLAS_OK",
+    "THUMB_OK",
+    "ANGLER_INPUT_OK",
+    "ANGLER_REPEAT_OK"
+  ],
+  "skillet38": [
+    "SKILLET_SHIFT_OK",
+    "SKILLET_HEAT_OK",
+    "SKILLET_TOUCH_OK",
+    "SKILLET_WRAPPER_OK",
+    "SKILLET_SAVE_OK"
+  ],
+  "stoop36": [
+    "STOOP_PANTRY_OK",
+    "STOOP_TOUCH_OK",
+    "STOOP_TASTE_OK",
+    "STOOP_TILL_OK",
+    "STOOP_DAYS_OK"
+  ],
+  "talk33": [
+    "LOCAL_CAMERA_OK",
+    "TWO_SIDES_OK",
+    "NOTEBOOK_OK",
+    "STREET_DUET_OK",
+    "PERSONAL_BASKET_OK",
+    "STREET_GIFT_OK",
+    "YARD_STREET_OK"
+  ],
+  "test": [
+    "LEGACY_BACKUP_OK",
+    "TOUCH_AND_35_TILES_OK",
+    "FARM_TEST_OK"
+  ],
+  "town21": [
+    "FIRST_STEPS_OK",
+    "TWO_ROOMS_OK"
+  ],
+  "trail22": [
+    "TRAIL_ATLAS_OK",
+    "TRAIL_ROADS_OK",
+    "TRAIL_DESTINATIONS_OK",
+    "TRAIL_THRESHOLD_OK",
+    "TRAIL_RETARGET_OK",
+    "TRAIL_BANK_OK"
+  ],
+  "walk22": [
+    "LOAF_OK",
+    "REEDS_OK",
+    "TABLE_PARCEL_OK"
+  ]
+}
