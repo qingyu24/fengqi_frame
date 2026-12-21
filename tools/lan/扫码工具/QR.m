@@ -18,7 +18,7 @@ int main(int argc,const char **argv){ @autoreleasepool {
  CGFloat length=CGRectGetWidth(rect)*18;
  CGRect canvas=CGRectMake(0,0,length,length);
  CGColorSpaceRef space=CGColorSpaceCreateDeviceGray();
- CGContextRef cg=CGBitmapContextCreate(NULL,length,length,8,0,space,kCGImageAlphaNone);
+ CGContextRef cg=CGBitmapContextCreate(NULL,length,length,8,0,space,(CGBitmapInfo)kCGImageAlphaNone);
  CGContextSetInterpolationQuality(cg,kCGInterpolationNone);CGContextDrawImage(cg,canvas,plain);
  CGImageRef bitmap=CGBitmapContextCreateImage(cg);
  CGImageDestinationRef out=CGImageDestinationCreateWithURL((__bridge CFURLRef)path,CFSTR("public.png"),1,NULL);
