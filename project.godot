@@ -1,0 +1,47 @@
+config_version=5
+[application]
+config/name="风栖农场"
+config/icon="res://farm.svg"
+config/version="1.114.0-dev"
+config/quit_on_go_back=false
+run/main_scene="res://farm.tscn"
+[display]
+window/size/viewport_width=1280
+window/size/viewport_height=800
+window/stretch/mode="canvas_items"
+window/stretch/aspect="keep"
+window/handheld/orientation=4
+[rendering]
+renderer/rendering_method="forward_plus"
+renderer/rendering_method.mobile="gl_compatibility"
+renderer/rendering_method.web="gl_compatibility"
+textures/vram_compression/import_etc2_astc=true
+anti_aliasing/quality/msaa_3d=2
+anti_aliasing/quality/msaa_3d.mobile=0
+anti_aliasing/quality/msaa_3d.web=0
+lights_and_shadows/directional_shadow/size.mobile=2048
+lights_and_shadows/directional_shadow/size.web=2048
+[input_devices]
+pointing/emulate_mouse_from_touch=true
+
+[shader_globals]
+
+lane_eye={
+"type": "vec4",
+"value": Vector4(0, 0, 0, 0)
+}
+
+lane_walker={
+"type": "vec4",
+"value": Vector4(0, 0, 0, 0)
+}
+
+lane_friend={
+"type": "vec4",
+"value": Vector4(0, 0, 0, 0)
+}
+
+lane_turn={
+"type": "vec4",
+"value": Vector4(0, 0, 0, 0)
+}
